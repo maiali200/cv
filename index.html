@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغربي علي - مطور واجهات أمامية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --accent-color: #00c6ff;
+            --accounting-color: #00b894;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #1a1a2e;
+            --dark-text: #f0f0f0;
+            --card-bg: #ffffff;
+            --dark-card-bg: #16213e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-theme {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: var(--dark-text);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .dark-theme .container {
+            background-color: var(--dark-card-bg);
+        }
+        
+        /* ترويسة الصفحة */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+        
+        /* المحتوى الرئيسي */
+        main {
+            padding: 40px 30px;
+        }
+        
+        section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dark-theme h2 {
+            color: var(--accent-color);
+            border-bottom-color: #2d3748;
+        }
+        
+        h2 i {
+            margin-left: 10px;
+        }
+        
+        .about p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background-color: rgba(74, 0, 224, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary-color);
+            margin: 20px 0;
+        }
+        
+        .dark-theme .highlight {
+            background-color: rgba(0, 198, 255, 0.1);
+            border-right-color: var(--accent-color);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dark-theme .skill-category {
+            background-color: #1a1a2e;
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-skills h3 {
+            color: var(--primary-color);
+        }
+        
+        .accounting-skills h3 {
+            color: var(--accounting-color);
+        }
+        
+        .personal-skills h3 {
+            color: var(--accent-color);
+        }
+        
+        .dark-theme .tech-skills h3 {
+            color: var(--accent-color);
+        }
+        
+        .dark-theme .accounting-skills h3 {
+            color: #00e5b0;
+        }
+        
+        .skill-category h3 i {
+            margin-left: 8px;
+        }
+        
+        .skills-list {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tech-skills .skills-list li {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .accounting-skills .skills-list li {
+            background-color: var(--accounting-color);
+            color: white;
+        }
+        
+        .personal-skills .skills-list li {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .skills-list li {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+        
+        .skills-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .contact-list li {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .dark-theme .contact-list li {
+            background-color: #1a1a2e;
+        }
+        
+        .contact-list li:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-list i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-left: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(74, 0, 224, 0.1);
+            border-radius: 50%;
+        }
+        
+        .dark-theme .contact-list i {
+            color: var(--accent-color);
+            background-color: rgba(0, 198, 255, 0.1);
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-info p {
+            color: #666;
+        }
+        
+        .dark-theme .contact-info p {
+            color: #aaa;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--light-bg);
+            padding: 25px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .dark-theme footer {
+            background-color: #1a1a2e;
+            color: #aaa;
+            border-top-color: #2d3748;
+        }
+        
+        /* أزرار تفاعلية */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:hover {
+            background-color: #3800a8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button i {
+            font-size: 1.1rem;
+        }
+        
+        .secondary-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .dark-theme .secondary-btn {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .secondary-btn:hover {
+            background-color: rgba(74, 0, 224, 0.1);
+        }
+        
+        .dark-theme .secondary-btn:hover {
+            background-color: rgba(0, 198, 255, 0.1);
+        }
+        
+        /* قائمة خيارات التواصل */
+        .contact-options {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .contact-dropdown {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            z-index: 1;
+            bottom: 100%;
+            right: 0;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .dark-theme .contact-dropdown {
+            background-color: var(--dark-card-bg);
+            border: 1px solid #2d3748;
+        }
+        
+        .contact-dropdown a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .dark-theme .contact-dropdown a {
+            color: var(--dark-text);
+        }
+        
+        .contact-dropdown a:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .dark-theme .contact-dropdown a:hover {
+            background-color: #2d3748;
+        }
+        
+        .contact-dropdown a i {
+            font-size: 1.2rem;
+            width: 20px;
+        }
+        
+        .contact-options:hover .contact-dropdown {
+            display: block;
+        }
+        
+        /* تأثيرات تفاعلية */
+        .hidden {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .profile-header {
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .skills-container, .contact-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .contact-options {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .contact-dropdown {
+                width: 100%;
+                right: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 20px;
+            }
+            
+            main {
+                padding: 30px 20px;
+            }
+            
+            .profile-img {
+                width: 150px;
+                height: 150px;
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-header">
+                <div class="profile-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1>مغربي علي مغربي</h1>
+                <p class="title">مطور واجهات أمامية (Front-End)</p>
+                <p class="tagline">طالب محاسبة فرقة رابعة | مهارات تفاعلية في التعامل مع العملاء</p>
+            </div>
+        </header>
+        
+        <main>
+            <section class="about">
+                <h2><i class="fas fa-user-circle"></i> نبذة عني</h2>
+                <p>أنا مغربي علي مغربي، مطور واجهات أمامية متخصص في إنشاء تجارب ويب تفاعلية وجذابة. أجمع بين شغفي بالبرمجة ودراستي الأكاديمية في مجال المحاسبة، مما يمكنني من فهم احتياجات العملاء وتقديم حلول تقنية فعالة.</p>
+                
+                <div class="highlight">
+                    <p>أتميز بمهارات تفاعلية متقدمة في التعامل مع العملاء، حيث أفهم احتياجاتهم بدقة وأترجمها إلى حلول تقنية مبتكرة تلبي توقعاتهم وتتجاوزها.</p>
+                </div>
+                
+                <p>أعمل حالياً على تطوير مهاراتي في أحدث تقنيات تطوير الويب وأسعى دائمًا لتعلم أدوات وتقنيات جديدة لتحسين جودة العمل الذي أقدمه.</p>
+            </section>
+            
+            <section class="skills">
+                <h2><i class="fas fa-laptop-code"></i> المهارات التقنية</h2>
+                <div class="skills-container">
+                    <div class="skill-category tech-skills">
+                        <h3><i class="fab fa-html5"></i> تطوير الواجهات</h3>
+                        <ul class="skills-list">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>Bootstrap</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category accounting-skills">
+                        <h3><i class="fas fa-calculator"></i> المهارات المحاسبية</h3>
+                        <ul class="skills-list">
+                            <li>مراجعة الحسابات</li>
+                            <li>إعداد القوائم المالية</li>
+                            <li>المحاسبة المالية</li>
+                            <li>تحليل البيانات المالية</li>
+                            <li>نظم المعلومات المحاسبية</li>
+                            <li>التقارير المالية</li>
+                            <li>المراجعة الداخلية</li>
+                            <li>المحاسبة الإلكترونية</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category personal-skills">
+                        <h3><i class="fas fa-users"></i> المهارات الشخصية</h3>
+                        <ul class="skills-list">
+                            <li>التواصل الفعال</li>
+                            <li>العمل ضمن فريق</li>
+                            <li>إدارة الوقت</li>
+                            <li>حل المشكلات</li>
+                            <li>التفكير الإبداعي</li>
+                            <li>التفكير التحليلي</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="tools">
+                <h2><i class="fas fa-tools"></i> الأدوات والتقنيات</h2>
+                <div class="skills-container">
+                    <div class="skill-category tech-skills">
+                        <h3><i class="fas fa-code"></i> أدوات التطوير</h3>
+                        <ul class="skills-list">
+                            <li>Git & GitHub</li>
+                            <li>VS Code</li>
+                            <li>Cursor</li>
+                         
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category accounting-skills">
+                        <h3><i class="fas fa-file-invoice-dollar"></i> أدوات محاسبية</h3>
+                        <ul class="skills-list">
+                            <li>برامج المحاسبة</li>
+                            <li>Microsoft Excel</li>
+                            <li>أنظمة ERP</li>
+                            <li>قواعد البيانات</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="contact">
+                <h2><i class="fas fa-address-book"></i> معلومات التواصل</h2>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="contact-info">
+                            <h3>الهاتف / واتساب</h3>
+                            <p>01030273874</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="contact-info">
+                            <h3>التخصص الأكاديمي</h3>
+                            <p>محاسبة - الفرقة الرابعة</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-code"></i>
+                        <div class="contact-info">
+                            <h3>التخصص التقني</h3>
+                            <p>تطوير واجهات أمامية (Front-End)</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <div class="buttons">
+                <button id="change-theme">
+                    <i class="fas fa-palette"></i>
+                    <span>تغيير السمة</span>
+                </button>
+                <button id="show-message" class="secondary-btn">
+                    <i class="fas fa-envelope"></i>
+                    <span>رسالة سريعة</span>
+                </button>
+                <div class="contact-options">
+                    <button id="contact-btn" class="pulse">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>تواصل معي</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="contact-dropdown">
+                        <a href="https://wa.me/201030273874" target="_blank">
+                            <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                            <span>واتساب</span>
+                        </a>
+                        <a href="tel:01030273874">
+                            <i class="fas fa-phone" style="color: #4a00e0;"></i>
+                            <span>اتصال هاتفي</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="message" class="hidden fade-in">
+                <div class="highlight">
+                    <p>شكراً لزيارة صفحتي! يمكنك التواصل معي عبر الرقم <strong>01030273874</strong> على واتساب أو اتصال مباشر. أنا متاح للمناقشة حول مشاريع تطوير الويب أو فرص العمل.</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 مغربي علي مغربي - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script>
+        // العناصر التي سنتفاعل معها
+        const changeThemeBtn = document.getElementById('change-theme');
+        const showMessageBtn = document.getElementById('show-message');
+        const messageDiv = document.getElementById('message');
+        const body = document.body;
+        
+        // تغيير السمة
+        changeThemeBtn.addEventListener('click', function() {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                changeThemeBtn.innerHTML = '<i class="fas fa-sun"></i><span>السمة الفاتحة</span>';
+            } else {
+                changeThemeBtn.innerHTML = '<i class="fas fa-moon"></i><span>السمة الداكنة</span>';
+            }
+        });
+        
+        // إظهار الرسالة
+        showMessageBtn.addEventListener('click', function() {
+            messageDiv.classList.toggle('hidden');
+            
+            if (!messageDiv.classList.contains('hidden')) {
+                showMessageBtn.innerHTML = '<i class="fas fa-times"></i><span>إخفاء الرسالة</span>';
+            } else {
+                showMessageBtn.innerHTML = '<i class="fas fa-envelope"></i><span>رسالة سريعة</span>';
+            }
+        });
+        
+        // تأثيرات عند التمرير
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            document.querySelector('header').style.backgroundPosition = `center ${rate}px`;
+        });
+    </script>
+</body>
+</html>
